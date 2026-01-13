@@ -1,0 +1,23 @@
+{
+  "name": "CAPM_practice",
+  "version": "1.0.0",
+  "description": "A simple CAP project.",
+  "repository": "<Add your repository here>",
+  "license": "UNLICENSED",
+  "private": true,
+  "dependencies": {
+    "@cap-js-community/odata-v2-adapter": "^1.15.7",
+    "@sap/cds": "^9.6.1",
+    "express": "^4",
+    "in": "^0.19.0",
+    "project": "^0.1.6"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2",
+    "@sap/eslint-plugin-cds": "^3",
+    "eslint": "^9"
+  },
+  "scripts": {
+    "start": "cds-serve"
+  }
+}

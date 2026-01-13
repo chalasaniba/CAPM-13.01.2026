@@ -1,0 +1,131 @@
+ GET http://localhost:4004/odata/v4/catalogService
+
+###read service metadata
+ GET http://localhost:4004/odata/v4/catalogService/$metadata
+
+### Get employees
+GET http://localhost:4004/odata/v4/catalogService/EmployeesSet
+
+### Filter by name (case-sensitive)
+GET http://localhost:4004/odata/v4/catalogService/EmployeesSet?$filter=NAMEFIRST eq 'Naggakriishna'
+
+
+### create new employee-- post call
+POST http://localhost:4004/odata/v4/catalogService/EmployeesSet
+Content-Type: application/json
+
+{
+  "NAMEFIRST": "Nagarjuna",
+  "NAMEMIDDLE": null,
+  "NAMELAST": "Chalasani",
+  "NAMEINITIALS": null,
+  "SEX": "M",
+  "LANGUAGE": "E",
+  "PHONENUMBER": "+61425508019",
+  "EMAIL": "naggakriishna@gmail.com",
+  "LOGINNAME": "CHALASANI",
+  "CURRENCY_CODE": "AUD",
+  "SALARYAMOUNT": 82000,
+  "ACCOUNTNUMBER": "555555",
+  "BANKID": "41000065",
+  "BANKNAME": "ANZ"
+}
+
+### create new employee-- post call
+POST http://localhost:4004/odata/v4/catalogService/EmployeesSet
+Content-Type: application/json
+
+{
+  "NAMEFIRST": "Nagga",
+  "NAMEMIDDLE": null,
+  "NAMELAST": "Chalasani",
+  "NAMEINITIALS": null,
+  "SEX": "M",
+  "LANGUAGE": "E",
+  "PHONENUMBER": "+61425508019",
+  "EMAIL": "naggakriishna@gmail.com",
+  "LOGINNAME": "CHALASANI",
+  "CURRENCY_CODE": "AUD",
+  "SALARYAMOUNT": 82000,
+  "ACCOUNTNUMBER": "555555",
+  "BANKID": "41000065",
+  "BANKNAME": "ANZ"
+}
+
+
+### Update employee salary (should succeed - below 1 million)
+PATCH http://localhost:4004/odata/v4/catalogService/EmployeesSet(ID=02BD2137-0890-1EEA-A6C2-BB55C19787FB)
+Content-Type: application/json
+
+{
+  "SALARYAMOUNT": 120002,
+  "CURRENCY_CODE": "AUD"
+}
+
+### Update employee salary (should FAIL - above 1 million)
+PATCH http://localhost:4004/odata/v4/catalogService/EmployeesSet(ID=02BD2137-0890-1EEA-A6C2-BB55C19787FB)
+Content-Type: application/json
+
+{
+  "SALARYAMOUNT": 1000000,
+  "CURRENCY_CODE": "AUD"
+}
+
+###Display All purchase orders
+GET http://localhost:4004/odata/v4/catalogService/POs
+
+#### single po
+GET http://localhost:4004/odata/v4/catalogService/POs(NODE_KEY=74867AD200E41EDBA5D8B0C98DC28052)
+
+###Single PO and associated items
+GET http://localhost:4004/odata/v4/catalogService/POs(NODE_KEY=74867AD200E41EDBA5D8B0C98DC28052)?$expand=ITEMS
+
+###Boost a purchase order
+POST http://localhost:4004/odata/v4/catalogService/POs(NODE_KEY=74867AD200E41EDBA5D8B0C98DC28052)/CatalogService.boost
+Content-Type: application/json
+
+{}
+
+### Largest Order (unbound function - use GET)
+GET http://localhost:4004/odata/v4/CatalogService/POs(NODE_KEY=74867AD200E41EDBA5D8B0C98DC28052)/CatalogService.largestOrder
+
+###Custom code - entity GET
+GET http://localhost:4004/odata/v4/mysrvdemo/ReadEmployeeSrv
+
+### test the entity with dynamic where (OData key format)
+GET http://localhost:4004/odata/v4/mysrvdemo/ReadEmployeeSrv(ID=02BD2137-0890-1EEA-A6C2-BB55C197A7FB)
+
+### Ost operation custom
+POST http://localhost:4004/odata/v4/mysrvdemo/InsertEmployeeSrv
+Content-Type: application/json
+
+{
+  "ID": "02BD2137-0890-1EEA-A6C2-BB55C19787FS",
+  "NAMEFIRST": "Chaitanya",
+  "NAMEMIDDLE": null,
+  "NAMELAST": "Chalasani",
+  "NAMEINITIALS": null,
+  "SEX": "M",
+  "LANGUAGE": "E",
+  "PHONENUMBER": "+61425508019",
+  "EMAIL": "naggakriishna@gmail.com",
+  "LOGINNAME": "CHALASANI",
+  "CURRENCY_CODE": "AUD",
+  "SALARYAMOUNT": 82000,
+  "ACCOUNTNUMBER": "555555",
+  "BANKID": "41000065",
+  "BANKNAME": "ANZ"
+}
+
+### update
+PATCH http://localhost:4004/odata/v4/mysrvdemo/UpdateEmployeeSrv(ID=02BD2137-0890-1EEA-A6C2-BB55C19787FB)
+Content-Type: application/json
+
+{
+  "NAMEFIRST": "CNK Chaitanya"
+}
+
+### delete
+
+ DELETE http://localhost:4004/odata/v4/mysrvdemo/DeleteEmployeeSrv(ID=02BD2137-0890-1EEA-A6C2-BB55C19B67FB)
+Content-Type: application/json
