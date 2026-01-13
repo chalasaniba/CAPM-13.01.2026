@@ -6,6 +6,7 @@ module.exports = async function() {
     // Step 1: get the object of our odata entities
     const { EmployeesSet, POs } = this.entities;
 
+    // Demo change
     // Step 2: Define generic handler for validation
     this.before('UPDATE', EmployeesSet, (req) => {
         console.log("Updating employee with salary: " + req.data.SALARYAMOUNT);

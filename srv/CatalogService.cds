@@ -1,6 +1,7 @@
 using { krish.db } from '../db/datamodel';
 using { krish.cds } from '../db/CDSViews';
 
+//Demo change for git
 service CatalogService @(path:'catalogService') {
 
     entity BusinessPartnerSet as projection on db.master.businesspartner;
