@@ -8,7 +8,7 @@ context master {
    entity businesspartner { 
          key NODE_KEY: common.Guid;
          BP_ROLE: String(2);
-        EMAIL_ADDRESS: String(32);
+        EMAIL_ADDRESS: String(108);
         PHONE_NUMBER: String(32);
         FAX_NUMBER: String(32);
         WEB_ADDRESS: String(44);
@@ -38,14 +38,14 @@ context master {
         PRODUCT_ID: String(28);
         TYPE_CODE: String(2);
         CATEGORY: String(32);
-        DESCRIPTION: localized String(250);
+        DESCRIPTION: localized String(255);
         SUPPLIER_GUID: Association to master.businesspartner;
         TAX_TARIF_CODE: Integer;
         MEASURE_UNIT: String(2);
         WEIGHT_MEASURE: Decimal(5,2);
         WEIGHT_UNIT: String(2); 
         CURRENCY_CODE: String(4);
-        PRICE: Decimal(5,2);
+        PRICE: Decimal(15,2);
         WIDTH:Decimal(5,2);
         DEPTH:  Decimal(5,2);
         HEIGHT: Decimal(5,2);   
@@ -65,13 +65,13 @@ context master {
         CURRENCY_CODE: String(3);
         SALARYAMOUNT: common.AmountT;
         ACCOUNTNUMBER: String(16);
-        BANKID: String(8);
+        BANKID: String(28);
         BANKNAME: String(64);
     }
 }
 context transaction {
     entity purchaseorder: common.Amount{
-        key NODE_KEY: common.Guid;
+       key NODE_KEY: common.Guid;
         PO_ID: String(40);
         PARTNER_GUID: Association to master.businesspartner;
         LIFECYCLE_STATUS: String(1);
@@ -82,7 +82,7 @@ context transaction {
     }
 
     entity poitems: common.Amount{
-        key NODE_KEY: common.Guid;
+       key NODE_KEY: common.Guid;
         PARENT_KEY: Association to purchaseorder;
         PO_ITEM_POS: Integer;
         PRODUCT_GUID: Association to master.product;
